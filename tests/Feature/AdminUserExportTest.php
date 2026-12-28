@@ -47,7 +47,7 @@ class AdminUserExportTest extends TestCase
 
         $response->assertOk()
             ->assertHeader('content-type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
-            ->assertHeader('content-disposition', 'attachment; filename=data-user-dan-skrining.xlsx');
+            ->assertHeader('content-disposition', 'attachment; filename=data-skrining.xlsx');
 
         $archivePath = tempnam(sys_get_temp_dir(), 'user-export-test-');
         file_put_contents($archivePath, $response->streamedContent());
