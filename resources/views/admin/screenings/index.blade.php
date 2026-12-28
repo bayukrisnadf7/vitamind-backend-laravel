@@ -123,7 +123,14 @@
         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
             <div class="p-5 border-b border-slate-100 flex items-center justify-between">
                 <h2 class="text-sm font-bold text-slate-800">Daftar Riwayat Skrining</h2>
-                <span class="text-xs text-slate-400">Total {{ $screenings->total() }} hasil skrining</span>
+                <a href="{{ route('admin.screenings.export') }}"
+                    class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 16V4m0 12l-4-4m4 4l4-4M4 20h16" />
+                    </svg>
+                    <span>Export Excel</span>
+                </a>
             </div>
 
             <div class="overflow-x-auto">
@@ -160,24 +167,21 @@
                                     @if ($sc->result === 'Risiko Tinggi')
                                         <span
                                             class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-full bg-rose-100 text-rose-700 border border-rose-200">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
                                             Risiko Tinggi
                                         </span>
                                     @elseif ($sc->result === 'Risiko Sedang')
                                         <span
                                             class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-full bg-amber-100 text-amber-700 border border-amber-200">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
                                             Risiko Sedang
                                         </span>
                                     @else
                                         <span
                                             class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                                             Risiko Rendah
                                         </span>
                                     @endif
                                 </td>
-                                {{-- <td class="py-4 px-4 text-center">
+                                {{-- <td class="py-4 px-4 text-cent er">
                                 <span class="text-xs text-slate-600 font-medium">
                                     {{ is_array($sc->answers) ? count($sc->answers) : 0 }} butir
                                 </span>
@@ -188,15 +192,27 @@
                                     <p class="text-[11px] text-slate-400">{{ $sc->created_at->diffForHumans() }}</p>
                                 </td>
                                 <td class="py-4 px-4 sm:px-6 text-right">
-                                    <a href="{{ route('admin.screenings.show', $sc->skrining_id) }}"
-                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold transition-colors">
-                                        <span>Lihat Detail</span>
-                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor"
-                                            viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M9 5l7 7-7 7" />
-                                        </svg>
-                                    </a>
+                                    <div class="inline-flex items-center gap-2">
+                                        <a href="{{ route('admin.screenings.show', $sc->skrining_id) }}"
+                                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold transition-colors">
+                                            <span>Lihat Detail</span>
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M9 5l7 7-7 7" />
+                                            </svg>
+                                        </a>
+                                        <a href="{{ route('admin.screenings.print', $sc->skrining_id) }}" target="_blank"
+                                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors"
+                                            aria-label="Cetak hasil skrining {{ $sc->user->name ?? 'responden' }}">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z" />
+                                            </svg>
+                                            <span>Cetak</span>
+                                        </a>
+                                    </div>
                                 </td>
                             </tr>
                         @empty

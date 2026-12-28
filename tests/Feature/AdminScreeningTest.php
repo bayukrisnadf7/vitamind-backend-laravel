@@ -77,4 +77,28 @@ class AdminScreeningTest extends TestCase
         $response->assertSee('Q1');
         $response->assertSee('Menikah dan tinggal dengan pasangan');
     }
+
+    public function test_admin_can_print_a_users_screening_result_and_answers(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $user = User::factory()->create(['name' => 'Print Test User']);
+        $screening = Screening::create([
+            'user_id' => $user->user_id,
+            'answers' => [
+                ['question_id' => 'Q1', 'answer' => 'Ya'],
+            ],
+            'result' => 'Risiko Tinggi',
+        ]);
+
+        $response = $this->actingAs($admin)
+            ->get(route('admin.screenings.print', $screening->skrining_id));
+
+        $response->assertOk()
+            ->assertSee('Hasil Skrining Vitamind')
+            ->assertSee('Print Test User')
+            ->assertSee('Risiko Tinggi')
+            ->assertSee('Apakah dalam 1 tahun terakhir ini anda pernah pergi jauh dari rumah sampai lebih dari 1 bulan ?')
+            ->assertSee('window.print()')
+            ->assertDontSee('Skor');
+    }
 }

@@ -8,13 +8,21 @@
     <div class="space-y-6">
 
         <!-- Back Button -->
-        <div>
+        <div class="flex items-center justify-between gap-3">
             <a href="{{ route('admin.screenings.index') }}"
                 class="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 hover:text-slate-800 transition-colors">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                 </svg>
                 <span>Kembali ke Riwayat Skrining</span>
+            </a>
+            <a href="{{ route('admin.screenings.print', $screening->skrining_id) }}" target="_blank"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z" />
+                </svg>
+                <span>Cetak Hasil</span>
             </a>
         </div>
 

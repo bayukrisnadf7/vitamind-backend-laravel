@@ -91,7 +91,6 @@
     <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
         <div class="p-5 border-b border-slate-100 flex items-center justify-between">
             <h2 class="text-sm font-bold text-slate-800">Daftar Pengguna</h2>
-            <span class="text-xs text-slate-400">Total {{ $users->total() }} user ditemukan</span>
         </div>
 
         <div class="overflow-x-auto">

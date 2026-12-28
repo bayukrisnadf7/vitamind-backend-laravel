@@ -61,18 +61,8 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                         </svg>
-                        <span>{{ now()->translatedFormat('l, d M Y') }}</span>
+                        <span>{{ now()->locale('id')->translatedFormat('l, d M Y') }}</span>
                     </div>
-
-                    <!-- Logout Button Trigger -->
-                    <button type="button" @click="logoutModalOpen = true"
-                        class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 hover:border-rose-300 transition-colors text-xs font-semibold cursor-pointer">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                        </svg>
-                        <span>Keluar</span>
-                    </button>
                 </div>
             </header>
 
@@ -108,7 +98,7 @@
 
             <!-- Footer -->
             <footer class="mt-auto py-4 px-6 border-t border-slate-200/80 text-center text-xs text-slate-400 bg-white">
-                &copy; {{ date('Y') }} VitaminD. Hak Cipta Dilindungi. Sistem Informasi Skrining Resiko Kesehatan.
+                &copy; {{ date('Y') }} Vitamind
             </footer>
         </div>
     </div>

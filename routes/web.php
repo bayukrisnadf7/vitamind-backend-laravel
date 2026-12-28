@@ -29,5 +29,7 @@ Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
 
     // Menu 3: Riwayat Skrining
     Route::get('/screenings', [AdminScreeningController::class, 'index'])->name('screenings.index');
+    Route::get('/screenings/export', [AdminScreeningController::class, 'export'])->name('screenings.export');
+    Route::get('/screenings/{id}/print', [AdminScreeningController::class, 'print'])->name('screenings.print');
     Route::get('/screenings/{id}', [AdminScreeningController::class, 'show'])->name('screenings.show');
 });

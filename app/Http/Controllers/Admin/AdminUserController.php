@@ -39,7 +39,7 @@ class AdminUserController extends Controller
             });
         }
 
-        $users = $query->paginate(15)->withQueryString();
+        $users = $query->paginate(10)->withQueryString();
 
         $totalUsers = User::where('role', '!=', 'admin')->count();
         $usersWithDetails = User::where('role', '!=', 'admin')->has('detail')->count();
